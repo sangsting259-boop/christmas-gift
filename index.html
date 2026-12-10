@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Surprise 🎄</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="bg-music" loop>
+    <source src="assets/music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="music-toggle" class="music-button">
+    🎵
+</button>
+
+    <!-- Hiệu ứng nền -->
+    <!-- Chiikawa bay phía sau background -->
+<div class="chiikawa-flyer">
+    <img src="assets/chiikawa.png" alt="Chiikawa">
+</div>
+    <div id="snow-container"></div>
+    <div id="stars-container"></div>
+
+    <!-- Đèn trang trí -->
+    <div class="lights">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+    </div>
+
+    <main class="main-container">
+
+        <div class="subtitle">✦ A LITTLE CHRISTMAS SURPRISE ✦</div>
+
+        <h1>Merry Christmas</h1>
+
+        <p class="description">
+            Có một món quà nhỏ dành riêng cho bạn...
+        </p>
+
+        <!-- Hộp quà -->
+        <div class="gift-area">
+            <button class="gift" id="gift" aria-label="Mở hộp quà">
+                <div class="gift-shadow"></div>
+
+                <div class="gift-lid" id="gift-lid">
+                    <div class="ribbon-lid"></div>
+                    <div class="bow">
+                        <span class="bow-left"></span>
+                        <span class="bow-right"></span>
+                        <span class="bow-center"></span>
+                    </div>
+                </div>
+
+                <div class="gift-box">
+                    <div class="ribbon"></div>
+                </div>
+
+                <div class="sparkle sparkle-1">✦</div>
+                <div class="sparkle sparkle-2">✧</div>
+                <div class="sparkle sparkle-3">✦</div>
+                <div class="sparkle sparkle-4">✧</div>
+            </button>
+        </div>
+
+        <p class="click-hint" id="click-hint">
+            ✨ NHẤN VÀO HỘP QUÀ ĐỂ KHÁM PHÁ ✨
+        </p>
+
+        <!-- Lời chúc -->
+        <section class="letter" id="letter">
+            <div class="letter-icon">🎄</div>
+            <h2>Merry Christmas!</h2>
+
+            <p>
+                Merry Christmas! Giáng sinh an lành :3
+                Noel vui vẻ nha sư tỷ! Trời bắt đầu lạnh
+                hơn hẳn r, chúc sư tỷ giáng sinh ấm áp,
+                sang năm mới gặp nhiều may mắn🍀,
+                làm gì cũng suôn sẻ và luôn cười tươi
+                như bây giờ nha. Thật ra năm nay của
+                đệ cũng hơi nhiều chuyện linh tinh🐔,
+                nhưng may có sư tỷ hay trò chuyện,
+                trêu chọc qua lại nên thấy đỡ áp lực
+                với bớt nhạt đi nhiều lắm =3
+
+                Cảm ơn sư tỷ nhiều nha,
+                đêm nay nhớ mặc ấm r đi chơi cho vui đấy🐰!
+            </p>
+
+            <p class="surprise-text">
+                Nhưng khoan đã... món quà vẫn chưa kết thúc đâu! 🎁
+            </p>
+
+            <a href="#" id="next-link" class="next-button">
+                MỞ MÓN QUÀ TIẾP THEO
+                <span>→</span>
+            </a>
+        </section>
+
+        <div class="footer">
+            Made with Christmas magic ♡
+        </div>
+
+    </main>
+
+    <!-- Popup Usagi -->
+    <div class="modal" id="usagi-modal">
+        <div class="modal-content">
+            <div class="usagi">
+    <img src="assets/usagi.png" alt="Usagi">
+</div>
+
+            <h2>NO NO NO!!!</h2>
+
+            <p>
+                Khoan đã nào!
+                <br>
+                Chưa đến Giáng Sinh mà bạn!
+            </p>
+
+            <div class="usagi-small">
+                🎅 🎁 ❄️
+            </div>
+
+            <button id="close-modal">
+                Okii, mình đợi!
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -5,8 +5,8 @@
 
 const SECOND_PAGE_URL = "DAN_LINK_TRANG_THU_HAI";
 
-// Ngày mở quà: 25/12/2026
-const UNLOCK_DATE = new Date("2026-12-25T00:00:00+07:00");
+// Ngày mở quà: 25/12/2020
+const UNLOCK_DATE = new Date("2020-12-25T00:00:00+07:00");
 
 // ===================================
 // CÁC PHẦN TỬ

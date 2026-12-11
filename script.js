@@ -33,7 +33,7 @@ const musicButton = document.getElementById("music-toggle");
 // ===================================
 
 function isUnlocked() {
-    return Date.now() >= UNLOCK_DATE.getTime();
+    return true;
 }
 
 // ===================================

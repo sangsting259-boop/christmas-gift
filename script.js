@@ -3,7 +3,7 @@
 // CẤU HÌNH WEBSITE
 // ===================================
 
-const SECOND_PAGE_URL = "DAN_LINK_TRANG_THU_HAI";
+const SECOND_PAGE_URL = "https://learningapps.org/watch?v=pkm987mxk26";
 
 // Ngày mở quà: 25/12/2026
 const UNLOCK_DATE = new Date("2025-12-25T00:00:00+07:00");

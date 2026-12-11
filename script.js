@@ -5,8 +5,8 @@
 
 const SECOND_PAGE_URL = "DAN_LINK_TRANG_THU_HAI";
 
-// Ngày mở quà: 25/12/2025
-const UNLOCK_DATE = new Date("2025-12-25T00:00:00+07:00");
+// Ngày mở quà: 25/12/2026
+const UNLOCK_DATE = new Date("2026-12-25T00:00:00+07:00");
 
 // ===================================
 // CÁC PHẦN TỬ
@@ -33,7 +33,7 @@ const musicButton = document.getElementById("music-toggle");
 // ===================================
 
 function isUnlocked() {
-    return false;
+    return Date.now() >= UNLOCK_DATE.getTime();
 }
 
 // ===================================

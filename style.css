@@ -1,0 +1,3704 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+:root {
+    --forest: #102b35;
+    --forest-light: #183943;
+    --wine: #782f3c;
+    --wine-dark: #54212d;
+    --gold: #e5c98c;
+    --gold-light: #f5e5bd;
+    --cream: #f8f0e2;
+    --muted: #b6c0bd;
+    --white: #fffaf1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    min-height: 100%;
+    background: var(--forest);
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--cream);
+    background:
+        radial-gradient(ellipse at 50% 0%, #21434a 0%, transparent 55%),
+        linear-gradient(145deg, #102b35, #0b202a 75%);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+}
+
+.ambient {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.glow {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .12;
+}
+
+.glow-one {
+    top: -180px;
+    left: -120px;
+    background: #d5b47b;
+}
+
+.glow-two {
+    right: -180px;
+    bottom: -160px;
+    background: #9b344c;
+}
+
+.snow-layer,
+.star-layer {
+    position: absolute;
+    inset: 0;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: #fff;
+    pointer-events: none;
+    animation: snowfall linear forwards;
+    will-change: transform, opacity;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translate3d(35px, 110vh, 0) rotate(240deg);
+        opacity: 0;
+    }
+}
+
+.ambient-star {
+    position: absolute;
+    color: var(--gold);
+    opacity: 0;
+    animation: starBlink 3s ease-in-out infinite alternate;
+}
+
+@keyframes starBlink {
+    from { opacity: .08; transform: scale(.7); }
+    to { opacity: .7; transform: scale(1.15); }
+}
+
+.topbar {
+    position: relative;
+    z-index: 5;
+    width: min(1180px, calc(100% - 64px));
+    height: 86px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(229, 201, 140, .15);
+}
+
+.brand {
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.brand > span:last-child {
+    color: var(--gold);
+}
+
+.brand-icon {
+    color: var(--gold);
+    margin-right: 9px;
+    font-size: 19px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.season-label {
+    color: #aab9b5;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.sound-toggle {
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(229, 201, 140, .3);
+    border-radius: 50%;
+    color: var(--gold);
+    background: rgba(255,255,255,.03);
+    cursor: pointer;
+    transition: .25s;
+}
+
+.sound-toggle:hover {
+    background: rgba(229,201,140,.12);
+    transform: rotate(12deg);
+}
+
+main {
+    position: relative;
+    z-index: 1;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    min-height: calc(100vh - 145px);
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px 65px;
+}
+
+.screen.active {
+    display: flex;
+    animation: screenIn .65s cubic-bezier(.2,.7,.2,1) both;
+}
+
+@keyframes screenIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.welcome-content {
+    width: 100%;
+    max-width: 680px;
+    text-align: center;
+}
+
+.eyebrow,
+.game-kicker,
+.reward-topline,
+.final-kicker,
+.boss-kicker {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.eyebrow span,
+.hint-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--gold);
+}
+
+.hero-title {
+    margin-top: 27px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(54px, 8vw, 86px);
+    font-weight: 500;
+    line-height: .99;
+    letter-spacing: -3px;
+}
+
+.hero-title em,
+.intro-card h2 em,
+.game-heading h2 em,
+.boss-shell h2 em,
+.final-screen h1 em {
+    color: var(--gold);
+    font-weight: 500;
+}
+
+.hero-description {
+    margin-top: 22px;
+    color: #b8c6c1;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.gift-button {
+    position: relative;
+    display: block;
+    width: 190px;
+    height: 180px;
+    margin: 37px auto 10px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    animation: giftFloat 3s ease-in-out infinite;
+}
+
+@keyframes giftFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+.gift-shadow {
+    position: absolute;
+    left: 26px;
+    right: 26px;
+    bottom: 12px;
+    height: 18px;
+    border-radius: 50%;
+    background: #000;
+    filter: blur(12px);
+    opacity: .35;
+}
+
+.gift-box {
+    position: absolute;
+    width: 122px;
+    height: 91px;
+    left: 34px;
+    bottom: 22px;
+    border-radius: 5px 5px 9px 9px;
+    background: linear-gradient(110deg, #702b3b, #a84751 55%, #702b3b);
+    box-shadow: inset 0 -8px 0 rgba(0,0,0,.13), 0 13px 30px rgba(0,0,0,.2);
+}
+
+.gift-ribbon-vertical {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 51px;
+    width: 20px;
+    background: linear-gradient(90deg, #d6b77a, #f5dfab, #c8a469);
+}
+
+.gift-ribbon-horizontal {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    width: 100%;
+    height: 13px;
+    background: linear-gradient(#f1d69c, #cba66c);
+}
+
+.gift-lid {
+    position: absolute;
+    left: 26px;
+    bottom: 108px;
+    width: 138px;
+    height: 26px;
+    border-radius: 5px;
+    background: linear-gradient(110deg, #8d3544, #b6535b, #77303e);
+    box-shadow: 0 5px 10px rgba(0,0,0,.2);
+    transform-origin: 15% 90%;
+    transition: transform .85s cubic-bezier(.2,.8,.2,1);
+    z-index: 3;
+}
+
+.gift-lid-ribbon {
+    position: absolute;
+    left: 58px;
+    top: 0;
+    height: 100%;
+    width: 21px;
+    background: linear-gradient(90deg, #c7a36c, #f4dfae);
+}
+
+.gift-bow {
+    position: absolute;
+    width: 65px;
+    height: 36px;
+    left: 36px;
+    top: -28px;
+}
+
+.gift-bow i {
+    position: absolute;
+    width: 31px;
+    height: 25px;
+    border: 7px solid #e5c98c;
+    border-radius: 50% 50% 45% 50%;
+}
+
+.gift-bow i:first-child {
+    left: 0;
+    transform: rotate(25deg);
+}
+
+.gift-bow i:nth-child(2) {
+    right: 0;
+    transform: rotate(-25deg);
+}
+
+.gift-bow b {
+    position: absolute;
+    left: 28px;
+    top: 10px;
+    width: 12px;
+    height: 12px;
+    background: #f1dca8;
+    border-radius: 50%;
+}
+
+.gift-glow {
+    position: absolute;
+    width: 200px;
+    height: 130px;
+    left: -5px;
+    bottom: 15px;
+    background: radial-gradient(ellipse, rgba(229,201,140,.2), transparent 70%);
+    z-index: -1;
+}
+
+.gift-sparkle {
+    position: absolute;
+    color: var(--gold);
+    animation: sparkle 2s ease-in-out infinite alternate;
+}
+
+.sparkle-a { top: 18px; left: 5px; font-size: 28px; }
+.sparkle-b { right: 5px; top: 45px; font-size: 20px; animation-delay: .6s; }
+.sparkle-c { right: 17px; bottom: 55px; font-size: 30px; animation-delay: 1s; }
+
+@keyframes sparkle {
+    to { opacity: .35; transform: scale(.65) rotate(30deg); }
+}
+
+.gift-button.opening {
+    animation: giftOpen .8s ease forwards;
+}
+
+.gift-button.opening .gift-lid {
+    transform: translate(-28px, -75px) rotate(-32deg);
+}
+
+.gift-button.opening .gift-glow {
+    animation: glowBurst .8s ease forwards;
+}
+
+@keyframes giftOpen {
+    50% { transform: scale(1.1); }
+    100% { transform: scale(.9); opacity: .5; }
+}
+
+@keyframes glowBurst {
+    to { transform: scale(2.2); opacity: 0; }
+}
+
+.gift-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 6px;
+    color: #aebbb5;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.welcome-footer {
+    margin-top: 53px;
+    color: #718681;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.welcome-footer span {
+    color: #b75d66;
+}
+
+/* INTRO */
+
+.intro-card {
+    position: relative;
+    width: min(490px, 100%);
+    padding: 50px 44px;
+    text-align: center;
+    border: 1px solid rgba(229,201,140,.24);
+    border-radius: 5px;
+    background: linear-gradient(145deg, rgba(34,66,70,.85), rgba(15,39,47,.95));
+    box-shadow: 0 30px 90px rgba(0,0,0,.25);
+}
+
+.intro-decor {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.intro-kicker {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2.5px;
+}
+
+.chiikawa-face,
+.final-character {
+    margin: 26px auto 15px;
+    font-size: 58px;
+    filter: drop-shadow(0 5px 12px rgba(0,0,0,.15));
+}
+
+.intro-card h2,
+.reward-card h2,
+.boss-shell h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 39px;
+    line-height: 1.15;
+    font-weight: 500;
+}
+
+.intro-card p {
+    margin: 18px 0 26px;
+    color: #b8c7c1;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.primary-button {
+    min-width: 190px;
+    min-height: 48px;
+    padding: 0 23px;
+    border: 1px solid #e7ce9c;
+    border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    color: #243a3c;
+    background: linear-gradient(110deg, #d9bd83, #f1dfb3);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    cursor: pointer;
+    transition: transform .25s, box-shadow .25s, filter .25s;
+}
+
+.primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 28px rgba(229,201,140,.18);
+    filter: brightness(1.08);
+}
+
+.intro-footnote {
+    margin-top: 30px;
+    color: #718681;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* GAME */
+
+.game-screen {
+    padding-top: 30px;
+    padding-bottom: 35px;
+}
+
+.game-shell {
+    width: min(100%, 960px);
+}
+
+.game-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.game-heading h2 {
+    margin-top: 7px;
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 500;
+}
+
+.game-score-box {
+    text-align: right;
+}
+
+.game-score-box span,
+.game-bottom,
+.canvas-hint {
+    color: #9eafa9;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.game-score-box strong {
+    display: block;
+    margin-top: 3px;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 500;
+}
+
+.milestone-track {
+    position: relative;
+    height: 47px;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 12px 13px;
+}
+
+.track-line {
+    position: absolute;
+    top: 9px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(229,201,140,.2);
+}
+
+.track-line div {
+    height: 100%;
+    width: 0%;
+    background: var(--gold);
+    box-shadow: 0 0 9px var(--gold);
+    transition: width .3s;
+}
+
+.milestone-point {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 1;
+}
+
+.milestone-point i {
+    width: 19px;
+    height: 19px;
+    border: 1px solid rgba(229,201,140,.5);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    background: var(--forest);
+    font-size: 9px;
+    font-style: normal;
+}
+
+.milestone-point span {
+    color: #8d9e99;
+    font-size: 8px;
+}
+
+.milestone-point.reached i {
+    color: var(--forest);
+    background: var(--gold);
+    box-shadow: 0 0 12px rgba(229,201,140,.4);
+}
+
+.milestone-point.reached span {
+    color: var(--gold);
+}
+
+.game-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid rgba(229,201,140,.3);
+    border-radius: 4px;
+    background: #dce9df;
+    box-shadow: 0 20px 70px rgba(0,0,0,.3);
+    touch-action: none;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+.game-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10,31,39,.56);
+    backdrop-filter: blur(5px);
+    transition: opacity .3s;
+}
+
+.game-overlay.hidden {
+    display: none;
+}
+
+.overlay-card {
+    width: min(340px, 90%);
+    padding: 27px;
+    text-align: center;
+    border: 1px solid rgba(229,201,140,.4);
+    background: rgba(18,46,54,.94);
+    box-shadow: 0 20px 50px rgba(0,0,0,.25);
+}
+
+.overlay-symbol {
+    color: var(--gold);
+    font-size: 29px;
+}
+
+.overlay-card h3 {
+    margin-top: 9px;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.overlay-card p {
+    margin: 10px 0 20px;
+    color: #b6c4bd;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.canvas-hint {
+    position: absolute;
+    right: 13px;
+    bottom: 12px;
+    color: rgba(255,255,255,.7);
+    font-size: 7px;
+    pointer-events: none;
+}
+
+.game-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+}
+
+.game-bottom b {
+    color: var(--gold);
+}
+
+/* REWARDS */
+
+.reward-card {
+    width: min(590px, 100%);
+    padding: 42px 35px;
+    text-align: center;
+    border: 1px solid rgba(229,201,140,.3);
+    background: linear-gradient(145deg, rgba(35,67,70,.94), rgba(14,36,44,.98));
+    box-shadow: 0 25px 80px rgba(0,0,0,.3);
+}
+
+.reward-icon {
+    margin: 22px 0 12px;
+    color: var(--gold);
+    font-size: 48px;
+    animation: rewardPop .7s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes rewardPop {
+    from { transform: scale(.4) rotate(-15deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.reward-number {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.reward-card h2 {
+    margin-top: 10px;
+}
+
+.reward-card > p {
+    margin: 12px 0 20px;
+    color: #b9c6c0;
+    font-size: 12px;
+}
+
+.letter-content,
+.video-content {
+    margin: 24px 0;
+}
+
+.letter-paper {
+    position: relative;
+    max-width: 430px;
+    margin: auto;
+    padding: 34px 35px;
+    color: #514638;
+    text-align: left;
+    background: #f4e9d4;
+    box-shadow: 0 12px 30px rgba(0,0,0,.18);
+    animation: paperIn .9s cubic-bezier(.2,.7,.2,1) both;
+}
+
+@keyframes paperIn {
+    from { opacity: 0; transform: translateY(30px) rotate(2deg) scale(.94); }
+    to { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+
+.letter-stamp {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    color: #9b4650;
+    font-size: 24px;
+}
+
+.letter-date {
+    color: #9d7950;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.letter-paper h3 {
+    margin: 22px 0 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.letter-paper p {
+    color: #635848;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.letter-sign {
+    margin-top: 23px;
+    color: #75513d;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+}
+
+.letter-sign span {
+    color: #a94d59;
+}
+
+.video-content video {
+    display: block;
+    width: 100%;
+    max-width: 460px;
+    max-height: 280px;
+    margin: auto;
+    background: #07151a;
+    border: 1px solid rgba(229,201,140,.25);
+}
+
+.video-caption {
+    margin-top: 10px;
+    color: #b9c6c0;
+    font-size: 10px;
+    font-style: italic;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* BOSS */
+
+.boss-shell {
+    width: min(680px, 100%);
+    text-align: center;
+}
+
+.boss-shell h2 {
+    margin-top: 12px;
+    font-size: 46px;
+}
+
+.boss-shell > p {
+    margin: 12px 0 25px;
+    color: #b5c3bd;
+    font-size: 12px;
+}
+
+.boss-arena {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(229,201,140,.3);
+    background:
+        radial-gradient(ellipse at center, rgba(165,187,168,.3), transparent 60%),
+        linear-gradient(180deg, #294b50, #132f37);
+}
+
+.boss-snow {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    color: rgba(255,255,255,.55);
+    letter-spacing: 10px;
+}
+
+.boss-character {
+    position: absolute;
+    left: 18%;
+    font-size: 54px;
+    z-index: 2;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,.2));
+}
+
+.boss-enemy {
+    position: absolute;
+    right: 18%;
+    font-size: 67px;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,.25));
+    transition: transform .2s;
+}
+
+.boss-enemy.hit {
+    animation: bossHit .25s;
+}
+
+@keyframes bossHit {
+    50% { transform: translateX(-18px) rotate(-15deg); opacity: .4; }
+}
+
+.boss-health {
+    position: absolute;
+    bottom: 20px;
+    left: 15%;
+    right: 15%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.health-track {
+    flex: 1;
+    height: 7px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: rgba(0,0,0,.35);
+}
+
+.health-track div {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #a84451, #e7a16c);
+    transition: width .25s;
+}
+
+.boss-instruction {
+    position: absolute;
+    bottom: 5px;
+    color: rgba(255,255,255,.45);
+    font-size: 7px;
+    letter-spacing: 1px;
+}
+
+.boss-stats {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin: 20px 0;
+    color: #aebdb6;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.boss-stats b {
+    color: var(--gold);
+}
+
+.boss-result {
+    margin-top: 15px;
+    color: var(--gold);
+    font-size: 12px;
+}
+
+/* FINAL */
+
+.final-screen {
+    text-align: center;
+}
+
+.final-stars {
+    color: var(--gold);
+    font-size: 19px;
+    letter-spacing: 8px;
+}
+
+.final-character {
+    margin: 22px auto;
+    font-size: 65px;
+}
+
+.final-screen h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 76px);
+    line-height: 1.05;
+    font-weight: 500;
+}
+
+.final-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 24px auto;
+    color: var(--gold);
+}
+
+.final-divider::before,
+.final-divider::after {
+    content: "";
+    width: 65px;
+    height: 1px;
+    background: rgba(229,201,140,.45);
+}
+
+.final-screen p {
+    color: #bac7c0;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.final-signature {
+    margin: 25px 0;
+    color: var(--gold);
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+/* FOOTER */
+
+.site-footer {
+    position: relative;
+    z-index: 2;
+    width: min(1180px, calc(100% - 64px));
+    height: 58px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(229,201,140,.1);
+    color: #718681;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .topbar {
+        width: calc(100% - 34px);
+        height: 68px;
+    }
+
+    .season-label {
+        display: none;
+    }
+
+    .brand {
+        font-size: 10px;
+    }
+
+    .screen {
+        min-height: calc(100vh - 120px);
+        padding: 35px 17px 45px;
+    }
+
+    .hero-title {
+        font-size: 57px;
+    }
+
+    .hero-description {
+        font-size: 11px;
+    }
+
+    .intro-card {
+        padding: 42px 23px;
+    }
+
+    .intro-card h2 {
+        font-size: 34px;
+    }
+
+    .game-screen {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .game-heading h2 {
+        font-size: 29px;
+    }
+
+    .game-heading {
+        margin-bottom: 15px;
+    }
+
+    .game-frame {
+        border-radius: 2px;
+    }
+
+    .overlay-card {
+        padding: 12px;
+    }
+
+    .overlay-card h3 {
+        font-size: 19px;
+    }
+
+    .overlay-card p {
+        margin: 6px 0 10px;
+        font-size: 9px;
+    }
+
+    .overlay-card .primary-button {
+        min-height: 36px;
+        min-width: 145px;
+        font-size: 8px;
+    }
+
+    .reward-card {
+        padding: 32px 18px;
+    }
+
+    .letter-paper {
+        padding: 28px 22px;
+    }
+
+    .letter-paper p {
+        font-size: 12px;
+    }
+
+    .boss-shell h2 {
+        font-size: 36px;
+    }
+
+    .boss-arena {
+        height: 220px;
+    }
+
+    .boss-character {
+        left: 8%;
+        font-size: 42px;
+    }
+
+    .boss-enemy {
+        right: 8%;
+        font-size: 53px;
+    }
+
+    .site-footer {
+        width: calc(100% - 34px);
+    }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+    .topbar {
+        height: 48px;
+    }
+
+    .screen {
+        min-height: auto;
+        padding: 12px 20px 20px;
+    }
+
+    .game-heading {
+        margin-bottom: 5px;
+    }
+
+    .game-heading h2 {
+        font-size: 23px;
+    }
+
+    .game-score-box strong {
+        font-size: 25px;
+    }
+
+    .milestone-track {
+        height: 37px;
+        margin-bottom: 4px;
+    }
+
+    .game-frame {
+        max-height: 65vh;
+    }
+
+    .game-bottom {
+        margin-top: 6px;
+    }
+
+    .site-footer {
+        height: 35px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* =========================================
+   CHRISTMAS SURPRISE - ORIGINAL STYLE RESTORE
+   Preserve original Chiikawa Christmas theme
+========================================= */
+
+:root {
+    --gold: #f5d58b;
+    --cream: #fff8e9;
+    --red: #b83242;
+    --green: #0d2923;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 50% 40%, #245344 0%, transparent 55%),
+        linear-gradient(135deg, #071a18, #102e27 55%, #061714);
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Keep original Christmas typography */
+h1,
+.games-heading h2,
+.letter h2 {
+    font-family: 'Great Vibes', cursive;
+    color: var(--gold);
+}
+
+/* Main game area */
+.games-area {
+    width: min(100%, 960px);
+    margin: 45px auto;
+    padding: 28px;
+    border: 1px solid #f5d58b55;
+    border-radius: 24px;
+    background: linear-gradient(
+        145deg,
+        #0b2922ee,
+        #143b30ee,
+        #081c18f5
+    );
+    box-shadow:
+        0 20px 60px #0005,
+        inset 0 0 35px #f5d58b08;
+    backdrop-filter: blur(16px);
+}
+
+.games-area.show {
+    display: block;
+    animation: letterAppear .8s ease both;
+}
+
+.games-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.games-heading span {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.games-heading h2 {
+    font-size: clamp(38px, 6vw, 55px);
+    font-weight: 400;
+    margin: 12px 0;
+}
+
+.games-heading p {
+    color: #e6ded0;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* Score board */
+.flappy-hud {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 20px auto;
+}
+
+.flappy-hud span {
+    padding: 11px 20px;
+    border: 1px solid #f5d58b55;
+    border-radius: 30px;
+    background: #ffffff0c;
+    color: var(--cream);
+    font-size: 12px;
+}
+
+.flappy-hud b {
+    color: var(--gold);
+    margin-left: 5px;
+}
+
+/* Landscape game screen */
+.flappy-frame {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    margin: 20px auto;
+    overflow: hidden;
+    border: 2px solid #f5d58b99;
+    border-radius: 18px;
+    background: #163d39;
+    box-shadow:
+        0 12px 35px #0006,
+        0 0 25px #f5d58b20;
+}
+
+#flappy-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    touch-action: manipulation;
+}
+
+/* Game overlay */
+.flappy-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    background: #071a18b8;
+    backdrop-filter: blur(5px);
+}
+
+.flappy-overlay.hidden {
+    display: none !important;
+}
+
+.overlay-card {
+    width: min(90%, 400px);
+    padding: 25px;
+    text-align: center;
+    border: 1px solid #f5d58b77;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #153d31, #091e19);
+    box-shadow: 0 15px 50px #0006;
+    animation: letterAppear .6s ease both;
+}
+
+.overlay-card img {
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 15px #0005);
+    animation: bunnyJump 2s ease-in-out infinite alternate;
+}
+
+.overlay-card h3 {
+    color: var(--gold);
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    font-weight: 400;
+    margin: 12px 0;
+}
+
+.overlay-card p {
+    color: var(--cream);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.overlay-kicker {
+    color: var(--gold) !important;
+    letter-spacing: 2px;
+    font-size: 9px !important;
+}
+
+/* Controls */
+.flappy-help,
+.flappy-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px auto;
+    color: #e8dfd0;
+    font-size: 11px;
+}
+
+.soft-button {
+    padding: 11px 19px;
+    border: 1px solid #f5d58b77;
+    border-radius: 30px;
+    background: #ffffff0d;
+    color: var(--gold);
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.soft-button:hover {
+    background: #f5d58b22;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px #f5d58b22;
+}
+
+.game-feedback {
+    min-height: 25px;
+    margin: 15px 0;
+    text-align: center;
+    color: var(--gold);
+    font-size: 12px;
+}
+
+/* Milestone event layer */
+.event-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    overflow-y: auto;
+    pointer-events: none;
+}
+
+.event-layer:empty {
+    display: none;
+}
+
+.event-layer > * {
+    pointer-events: auto;
+}
+
+.milestone-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #061713eF;
+    backdrop-filter: blur(12px);
+    animation: fadeUp .5s ease both;
+}
+
+.milestone-card,
+.final-christmas {
+    position: relative;
+    width: min(100%, 540px);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 35px 28px;
+    text-align: center;
+    border: 1px solid #f5d58b88;
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at 50% 0%, #245344, transparent 65%),
+        linear-gradient(145deg, #102e27, #071a18);
+    box-shadow:
+        0 25px 80px #0009,
+        inset 0 0 35px #f5d58b0c;
+    animation: letterAppear .7s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.small-label,
+.final-kicker {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.milestone-card h2 {
+    color: var(--gold);
+    font-family: 'Great Vibes', cursive;
+    font-size: 43px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.milestone-card > p {
+    color: #e8dfd0;
+    font-size: 12px;
+    line-height: 2;
+    margin: 12px 0;
+}
+
+/* Letter envelope */
+.letter-reward-scene {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 180px;
+    perspective: 1000px;
+}
+
+.reward-envelope {
+    position: relative;
+    width: 180px;
+    height: 115px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform .5s;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.reward-envelope:hover {
+    transform: translateY(-5px) scale(1.04);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    background: #a92e40;
+    box-shadow: 0 12px 25px #0005;
+}
+
+.envelope-paper {
+    position: absolute;
+    left: 15px;
+    top: 10px;
+    width: 150px;
+    height: 90px;
+    border-radius: 4px;
+    background: #fff4dc;
+    transition: transform 1s ease;
+}
+
+.envelope-pocket {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #d04b58, #922637);
+    clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #e05a65;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform .8s ease;
+    z-index: 3;
+}
+
+.envelope-seal {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: 43%;
+    transform: translate(-50%, -50%);
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #8e2635;
+    box-shadow: 0 0 15px #f5d58b99;
+}
+
+.reward-envelope.opened .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.reward-envelope.opened .envelope-paper {
+    transform: translateY(-75px);
+}
+
+.envelope-instruction {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 10px 0 20px;
+    animation: pulse 2s infinite;
+}
+
+.letter-content-reveal {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    padding: 0 15px;
+    border-radius: 15px;
+    background: #ffffff0b;
+    transition:
+        max-height 1.2s ease,
+        opacity .8s ease,
+        padding .8s ease;
+}
+
+.letter-content-reveal.show {
+    max-height: 450px;
+    opacity: 1;
+    padding: 20px 15px;
+}
+
+.letter-content-reveal h3 {
+    color: var(--gold);
+    font-family: 'Great Vibes', cursive;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.letter-content-reveal p {
+    color: var(--cream);
+    font-size: 12px;
+    line-height: 2;
+    margin: 10px 0;
+}
+
+/* Video */
+.video-gift {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.video-gift video {
+  width: 100%;
+  max-width: 340px;      /* vừa đẹp cho video dọc/vuông trong thẻ */
+  max-height: 360px;     /* không làm thẻ quá cao trên màn hình */
+  object-fit: contain;     /* giữ đủ nội dung, không cắt mất chữ/cây thông */
+  border-radius: 14px;
+  background: #0b1916;
+}
+
+.video-caption {
+    margin-top: 12px;
+    color: var(--gold);
+    font-family: 'Great Vibes', cursive;
+    font-size: 25px;
+}
+
+.video-unavailable {
+    color: #f5d58b;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+/* Common action button */
+.continue-button {
+    display: inline-block;
+    margin: 22px auto 0;
+    padding: 14px 25px;
+    border: 1px solid #fff0bb;
+    border-radius: 40px;
+    background: linear-gradient(120deg, #f5d58b, #d8aa58);
+    color: #25372b;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    box-shadow: 0 5px 25px #f5d58b33;
+    transition: .3s ease;
+}
+
+.continue-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px #f5d58b77;
+}
+
+.continue-button[hidden] {
+    display: none !important;
+}
+
+/* Final Christmas scene */
+.final-christmas {
+    border-color: #f5d58baa;
+    box-shadow:
+        0 0 70px #f5d58b22,
+        0 25px 80px #0009;
+}
+
+.final-christmas h2 {
+    margin: 20px 0 5px;
+    color: var(--gold);
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 10vw, 85px);
+    font-weight: 400;
+    text-shadow: 0 0 30px #f5d58b66;
+}
+
+.final-christmas .recipient {
+    display: block;
+    color: #fff0bb;
+    font-family: 'Great Vibes', cursive;
+    font-size: 34px;
+    margin-bottom: 22px;
+}
+
+.final-christmas p {
+    color: var(--cream);
+    font-size: 13px;
+    line-height: 2;
+    margin: 15px 0;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .games-area {
+        padding: 18px 10px;
+        border-radius: 18px;
+    }
+
+    .flappy-hud {
+        gap: 7px;
+    }
+
+    .flappy-hud span {
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+
+    .milestone-card,
+    .final-christmas {
+        padding: 25px 17px;
+        border-radius: 19px;
+    }
+
+    .milestone-card h2 {
+        font-size: 36px;
+    }
+
+    .reward-envelope {
+        transform: scale(.9);
+    }
+
+    .flappy-help {
+        font-size: 9px;
+        gap: 8px;
+    }
+}
+
+/* Prevent unwanted horizontal overflow */
+img,
+video,
+canvas {
+    max-width: 100%;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* Preserve original motion style */
+@media (prefers-reduced-motion: reduce) {
+    .reward-envelope,
+    .overlay-card img {
+        animation: none;
+    }
+}
+
+
+/* =====================================================
+   CHRISTMAS SURPRISE — FIX BỐ CỤC HTML HIỆN TẠI
+   Giữ phong cách Noel xanh lá - vàng - đỏ
+   DÁN TOÀN BỘ ĐOẠN NÀY Ở CUỐI style.css
+===================================================== */
+
+/* 1. KHUNG TRANG CHÍNH */
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 50% 45%, #245344 0%, transparent 58%),
+        linear-gradient(135deg, #071a18, #102e27 55%, #061714);
+    color: #fff8e9;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.main-container {
+    position: relative;
+    z-index: 2;
+    width: min(100% - 36px, 900px);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: clamp(145px, 19vh, 205px) 20px 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* 2. CHIIKAWA BAY TRÊN ĐẦU TRANG */
+
+.chiikawa-flyer {
+    position: absolute;
+    z-index: 1;
+    top: -65px;
+    right: max(4vw, calc((100vw - 1150px) / 2));
+    width: clamp(190px, 29vw, 350px);
+    max-height: 300px;
+    pointer-events: none;
+    animation: chiikawaFloat 4s ease-in-out infinite;
+}
+
+.chiikawa-flyer img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 22px #0004);
+}
+
+@keyframes chiikawaFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(12px) rotate(1deg);
+    }
+}
+
+/* 3. ÁNH SÁNG VÀ NỀN */
+
+.background-glow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 15% 25%, #f5d58b12, transparent 28%),
+        radial-gradient(circle at 85% 70%, #b8324210, transparent 30%);
+}
+
+#snow-container,
+#stars-container {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.lights {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+}
+
+.lights span {
+    position: relative;
+    width: 9px;
+    height: 13px;
+    border-radius: 50% 50% 45% 45%;
+    background: #f5d58b;
+    box-shadow: 0 0 12px #f5d58b99;
+    animation: lightTwinkle 1.8s ease-in-out infinite alternate;
+}
+
+.lights span:nth-child(2n) {
+    background: #d95762;
+    box-shadow: 0 0 12px #d9576299;
+    animation-delay: .5s;
+}
+
+.lights span:nth-child(3n) {
+    background: #8dc6a2;
+    box-shadow: 0 0 12px #8dc6a299;
+    animation-delay: 1s;
+}
+
+@keyframes lightTwinkle {
+    from { opacity: .5; filter: brightness(.8); }
+    to { opacity: 1; filter: brightness(1.4); }
+}
+
+/* 4. TIÊU ĐỀ */
+
+.subtitle {
+    color: #f5d58b;
+    font-size: clamp(9px, 1.2vw, 12px);
+    font-weight: 600;
+    letter-spacing: 3px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.main-container > h1 {
+    margin: 0;
+    color: #f5d58b;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 8vw, 88px);
+    font-weight: 400;
+    line-height: 1.15;
+    text-shadow: 0 5px 25px #f5d58b35;
+}
+
+.description {
+    margin-top: 12px;
+    color: #eee9dc;
+    font-size: clamp(12px, 1.5vw, 15px);
+    line-height: 1.9;
+}
+
+/* 5. HỘP QUÀ */
+
+.gift-area {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 24px auto 0;
+}
+
+.gift {
+    position: relative;
+    display: block;
+    width: 190px;
+    height: 190px;
+    flex: 0 0 190px;
+    padding: 0;
+    margin: 0 auto;
+    border: 0;
+    outline: none;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    animation: giftFloat 3s ease-in-out infinite;
+}
+
+.gift-shadow {
+    position: absolute;
+    left: 30px;
+    right: 30px;
+    bottom: 12px;
+    height: 17px;
+    border-radius: 50%;
+    background: #000;
+    filter: blur(11px);
+    opacity: .4;
+}
+
+.gift-box {
+    position: absolute;
+    left: 34px;
+    bottom: 25px;
+    width: 122px;
+    height: 95px;
+    overflow: hidden;
+    border-radius: 5px 5px 9px 9px;
+    background: linear-gradient(110deg, #8c293b, #c44856 52%, #762638);
+    box-shadow: inset 0 -8px 0 #0002, 0 12px 25px #0004;
+}
+
+.gift-box .ribbon {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 51px;
+    width: 20px;
+    background: linear-gradient(90deg, #c8a469, #f5dfa9, #c8a469);
+}
+
+.gift-lid {
+    position: absolute;
+    z-index: 4;
+    left: 26px;
+    bottom: 117px;
+    width: 138px;
+    height: 27px;
+    border-radius: 5px;
+    background: linear-gradient(110deg, #a73547, #d65a62, #8c293b);
+    box-shadow: 0 5px 12px #0004;
+    transform-origin: 15% 90%;
+    transition: transform .85s cubic-bezier(.2,.8,.2,1);
+}
+
+.ribbon-lid {
+    position: absolute;
+    top: 0;
+    left: 58px;
+    width: 21px;
+    height: 100%;
+    background: linear-gradient(90deg, #c8a469, #f5dfa9);
+}
+
+.bow {
+    position: absolute;
+    top: -31px;
+    left: 36px;
+    width: 66px;
+    height: 37px;
+}
+
+.bow-left,
+.bow-right {
+    position: absolute;
+    top: 3px;
+    width: 32px;
+    height: 25px;
+    border: 7px solid #f5d58b;
+    border-radius: 50%;
+}
+
+.bow-left {
+    left: 0;
+    transform: rotate(25deg);
+}
+
+.bow-right {
+    right: 0;
+    transform: rotate(-25deg);
+}
+
+.bow-center {
+    position: absolute;
+    top: 12px;
+    left: 27px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #f5d58b;
+}
+
+.gift .sparkle {
+    position: absolute;
+    color: #f5d58b;
+    pointer-events: none;
+    animation: sparkle 2s ease-in-out infinite alternate;
+}
+
+.sparkle-1 {
+    top: 20px;
+    left: 5px;
+    font-size: 25px;
+}
+
+.sparkle-2 {
+    top: 48px;
+    right: 3px;
+    font-size: 21px;
+    animation-delay: .5s;
+}
+
+.sparkle-3 {
+    right: 8px;
+    bottom: 50px;
+    font-size: 27px;
+    animation-delay: 1s;
+}
+
+.sparkle-4 {
+    left: 12px;
+    bottom: 47px;
+    font-size: 17px;
+    animation-delay: .8s;
+}
+
+@keyframes giftFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+@keyframes sparkle {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: .35; transform: scale(.65) rotate(30deg); }
+}
+
+/* Mở quà 1 nhịp mượt: rung nhẹ -> bật nắp lên -> giữ mở, không khép lại */
+.gift.opening {
+    pointer-events: none;
+    animation: giftShakeOnce 1.1s ease-in-out 2 forwards;
+    filter: drop-shadow(0 0 22px rgba(245, 213, 139, 0.85));
+}
+
+.gift.opening .gift-lid {
+    transition: none;
+    animation: lidPopOpen 1.3s cubic-bezier(0.22, 1, 0.36, 1) 1.4s forwards;
+}
+
+.gift.opening .gift-box {
+    animation: boxGlow 1.6s ease-in-out infinite alternate;
+}
+
+.gift.gift-complete .gift-lid {
+    transform: translate3d(-44px, -96px, 0) rotate(-38deg);
+    opacity: 0;
+}
+
+.gift.gift-complete {
+    opacity: 0.45;
+    transition: opacity 0.5s ease;
+}
+
+@keyframes giftShakeOnce {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    25% { transform: translate3d(-5px, -2px, 0) rotate(-2.5deg); }
+    50% { transform: translate3d(5px, -4px, 0) rotate(2.5deg); }
+    75% { transform: translate3d(-3px, -1px, 0) rotate(-1.5deg); }
+}
+
+@keyframes lidPopOpen {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 1;
+    }
+    65% {
+        transform: translate3d(-32px, -78px, 0) rotate(-30deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate3d(-44px, -96px, 0) rotate(-38deg);
+        opacity: 0;
+    }
+}
+
+/* 6. DÒNG HƯỚNG DẪN */
+
+.click-hint {
+    margin: 12px 0 22px;
+    color: #f5d58b;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    line-height: 1.8;
+    animation: hintPulse 2s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+    0%, 100% { opacity: .7; }
+    50% { opacity: 1; }
+}
+
+/* 7. THƯ CHÚC GIÁNG SINH */
+
+.letter {
+    position: relative;
+    width: min(100%, 650px);
+    margin: 18px auto 28px;
+    padding: 32px 35px;
+    border: 1px solid #f5d58b55;
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse at top, #245344aa, transparent 75%),
+        linear-gradient(145deg, #10372c, #09231d);
+    box-shadow: 0 18px 55px #0004, inset 0 0 30px #f5d58b08;
+    text-align: center;
+}
+
+.letter-icon {
+    margin-bottom: 8px;
+    font-size: 28px;
+}
+
+.letter h2 {
+    margin: 5px 0 18px;
+    color: #f5d58b;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(36px, 5vw, 48px);
+    font-weight: 400;
+}
+
+.letter p {
+    margin: 12px 0;
+    color: #eee9dc;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.letter .surprise-text {
+    color: #f5d58b;
+    font-weight: 600;
+}
+
+.next-button,
+.game-action {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 45px;
+    margin-top: 18px;
+    padding: 12px 25px;
+    border: 1px solid #fff0bb;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #f5d58b, #d8aa58);
+    color: #25372b;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.next-button:hover,
+.game-action:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #f5d58b44;
+}
+
+/* 8. KHU VỰC GAME */
+
+.games-area {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 960px);
+    margin: 35px auto;
+    padding: 28px;
+    border: 1px solid #f5d58b55;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #0b2922ee, #143b30ee, #081c18f5);
+    box-shadow: 0 20px 60px #0005, inset 0 0 35px #f5d58b08;
+    backdrop-filter: blur(16px);
+}
+
+.games-area:not(.show) {
+    display: none;
+}
+
+.games-area.show {
+    display: block;
+    animation: letterAppear .8s ease both;
+}
+
+.games-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.games-heading span {
+    color: #f5d58b;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.games-heading h2 {
+    margin: 12px 0;
+    color: #f5d58b;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(38px, 6vw, 55px);
+    font-weight: 400;
+}
+
+.games-heading p {
+    color: #e6ded0;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.flappy-frame {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    margin: 20px auto;
+    overflow: hidden;
+    border: 2px solid #f5d58b99;
+    border-radius: 18px;
+    background: #163d39;
+    box-shadow: 0 12px 35px #0006;
+}
+
+#flappy-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    touch-action: manipulation;
+}
+
+.flappy-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    background: #071a18b8;
+    backdrop-filter: blur(5px);
+}
+
+.flappy-overlay.hidden {
+    display: none !important;
+}
+
+.flappy-overlay .overlay-card {
+    width: min(90%, 400px);
+    padding: 25px;
+    border: 1px solid #f5d58b77;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #153d31, #091e19);
+    text-align: center;
+    box-shadow: 0 15px 50px #0006;
+}
+
+.flappy-overlay .overlay-card img {
+    display: block;
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 10px;
+    object-fit: contain;
+    animation: bunnyJump 2s ease-in-out infinite alternate;
+}
+
+.flappy-overlay .overlay-card h3 {
+    color: #f5d58b;
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    font-weight: 400;
+    margin: 12px 0;
+}
+
+.flappy-overlay .overlay-card p {
+    color: #fff8e9;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.overlay-kicker {
+    color: #f5d58b !important;
+    font-size: 9px !important;
+    letter-spacing: 2px;
+}
+
+.flappy-hud,
+.flappy-help,
+.flappy-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px auto;
+}
+
+.flappy-hud span {
+    padding: 11px 20px;
+    border: 1px solid #f5d58b55;
+    border-radius: 30px;
+    background: #ffffff0c;
+    color: #fff8e9;
+    font-size: 12px;
+}
+
+.flappy-hud b {
+    margin-left: 5px;
+    color: #f5d58b;
+}
+
+.flappy-help {
+    color: #e8dfd0;
+    font-size: 11px;
+}
+
+.soft-button {
+    padding: 11px 19px;
+    border: 1px solid #f5d58b77;
+    border-radius: 30px;
+    background: #ffffff0d;
+    color: #f5d58b;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.soft-button:hover {
+    background: #f5d58b22;
+    transform: translateY(-3px);
+}
+
+.game-feedback {
+    min-height: 25px;
+    margin: 15px 0;
+    color: #f5d58b;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* 9. LỚP SỰ KIỆN TRONG GAME */
+
+.flappy-frame .event-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    overflow-y: auto;
+    pointer-events: none;
+}
+
+.flappy-frame .event-layer:empty {
+    display: none;
+}
+
+.flappy-frame .event-layer > * {
+    pointer-events: auto;
+}
+
+/* 10. MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #061713eF;
+    backdrop-filter: blur(10px);
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    width: min(100%, 390px);
+    padding: 32px 25px;
+    border: 1px solid #f5d58b88;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #153d31, #091e19);
+    text-align: center;
+    box-shadow: 0 20px 70px #0008;
+    animation: letterAppear .5s ease both;
+}
+
+.usagi img {
+    display: block;
+    width: 125px;
+    height: 125px;
+    margin: 0 auto 12px;
+    object-fit: contain;
+}
+
+.modal-content h2 {
+    margin: 10px 0;
+    color: #f5d58b;
+    font-family: 'Great Vibes', cursive;
+    font-size: 43px;
+    font-weight: 400;
+}
+
+.modal-content p {
+    color: #fff8e9;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.usagi-small {
+    margin: 15px 0;
+    font-size: 22px;
+}
+
+.modal-content button {
+    padding: 12px 22px;
+    border: 1px solid #fff0bb;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #f5d58b, #d8aa58);
+    color: #25372b;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* 11. NÚT NHẠC */
+
+.music-button {
+    position: fixed;
+    z-index: 150;
+    top: 20px;
+    right: 22px;
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #f5d58b88;
+    border-radius: 50%;
+    background: #102e27dd;
+    color: #f5d58b;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #0003;
+    transition: .3s ease;
+}
+
+.music-button:hover {
+    transform: rotate(15deg) scale(1.08);
+}
+
+/* 12. FOOTER */
+
+.footer {
+    width: 100%;
+    margin-top: 25px;
+    padding: 18px 0;
+    color: #c3b99e;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* 13. ANIMATION BỔ SUNG */
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bunnyJump {
+    from { transform: translateY(0); }
+    to { transform: translateY(-8px); }
+}
+
+/* 14. ĐIỆN THOẠI */
+
+@media (max-width: 650px) {
+    .main-container {
+        width: calc(100% - 24px);
+        padding: 145px 10px 35px;
+    }
+
+    .chiikawa-flyer {
+        top: -35px;
+        right: 50%;
+        width: clamp(170px, 48vw, 245px);
+        max-height: 200px;
+        transform: translateX(50%);
+        animation: mobileChiikawaFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes mobileChiikawaFloat {
+        0%, 100% { transform: translateX(50%) translateY(0); }
+        50% { transform: translateX(50%) translateY(8px); }
+    }
+
+    .main-container > h1 {
+        font-size: 58px;
+    }
+
+    .subtitle {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+
+    .gift {
+        transform: scale(.9);
+    }
+
+    .letter {
+        padding: 25px 18px;
+        border-radius: 16px;
+    }
+
+    .letter p {
+        font-size: 12px;
+    }
+
+    .games-area {
+        padding: 18px 10px;
+        border-radius: 18px;
+    }
+
+    .flappy-hud {
+        gap: 7px;
+    }
+
+    .flappy-hud span {
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+
+    .flappy-help {
+        gap: 8px;
+        font-size: 9px;
+    }
+
+    .flappy-overlay .overlay-card {
+        padding: 12px;
+    }
+
+    .flappy-overlay .overlay-card img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .flappy-overlay .overlay-card h3 {
+        font-size: 28px;
+    }
+
+    .flappy-overlay .overlay-card p {
+        font-size: 10px;
+    }
+
+    .music-button {
+        top: 12px;
+        right: 12px;
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* 15. MÀN HÌNH THẤP / LANDSCAPE */
+
+@media (max-height: 600px) and (orientation: landscape) {
+    .main-container {
+        padding-top: 105px;
+    }
+
+    .chiikawa-flyer {
+        top: -85px;
+        right: 5%;
+        width: 220px;
+    }
+
+    .main-container > h1 {
+        font-size: 55px;
+    }
+
+    .gift {
+        transform: scale(.78);
+        margin-top: -12px;
+        margin-bottom: -15px;
+    }
+
+    .games-area {
+        margin-top: 15px;
+    }
+}
+
+/* 16. TRÁNH TRÀN NGANG */
+
+.main-container *,
+.games-area * {
+    min-width: 0;
+}
+
+.gift,
+.next-button,
+.game-action,
+.soft-button,
+.music-button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+img,
+video,
+canvas {
+    max-width: 100%;
+}
+
+/* Ẩn thư trước khi hộp quà được mở */
+#letter {
+    display: none;
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Chỉ hiện thư sau khi mở quà */
+#letter.show {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    animation: letterAppear .8s ease both;
+}
+
+
+/* =========================================
+   FIX LỖI CẮT KHUNG PHẦN THƯỞNG VIDEO
+   ========================================= */
+
+/* Đưa lớp sự kiện ra khỏi giới hạn khung game */
+.flappy-frame .event-layer {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 300 !important;
+
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 35px 18px;
+    box-sizing: border-box;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background: rgba(3, 17, 14, .88);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+
+    pointer-events: auto;
+}
+
+/* Không hiển thị lớp phủ khi không có phần thưởng */
+.flappy-frame .event-layer:empty {
+    display: none !important;
+}
+
+/* Nền tối phủ toàn màn hình */
+.event-layer .milestone-backdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: -1 !important;
+    background: transparent;
+}
+
+/* Khung phần thưởng */
+.event-layer .milestone-card,
+.event-layer .final-christmas {
+    position: relative;
+    z-index: 1;
+
+    width: min(100%, 680px);
+    max-width: 680px;
+
+    max-height: calc(100dvh - 70px);
+    margin: auto;
+
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    flex-shrink: 0;
+    overscroll-behavior: contain;
+}
+
+/* Video không tràn khỏi khung */
+.event-layer .video-gift {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.event-layer .video-gift video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 15px;
+}
+
+/* Khoảng cách nội dung */
+.event-layer .milestone-card h2 {
+    margin-top: 12px;
+}
+
+.event-layer .milestone-card > p {
+    line-height: 1.8;
+}
+
+/* Điện thoại */
+@media (max-width: 600px) {
+    .flappy-frame .event-layer {
+        justify-content: flex-start;
+        padding: 18px 12px;
+    }
+
+    .event-layer .milestone-card,
+    .event-layer .final-christmas {
+        width: 100%;
+        max-height: none;
+        margin: auto;
+        padding: 22px 16px;
+    }
+
+    .event-layer .video-gift video {
+        border-radius: 10px;
+    }
+}
+
+
+/* ===== RESTORE CHIIKAWA FLYING EFFECT ===== */
+
+.chiikawa-flyer {
+    position: fixed !important;
+    top: 22%;
+    left: -180px;
+    right: auto !important;
+
+    width: 155px;
+    height: 155px;
+    max-height: none;
+
+    z-index: 1 !important;
+    pointer-events: none;
+
+    animation:
+        chiikawaFlyRestore 24s linear infinite,
+        chiikawaFloatRestore 3s ease-in-out infinite !important;
+}
+
+.chiikawa-flyer img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    opacity: .9;
+
+    filter:
+        drop-shadow(-10px 8px 5px #ffffff35)
+        drop-shadow(-23px 15px 9px #ffffff20)
+        drop-shadow(-38px 22px 13px #ffffff12);
+}
+
+.chiikawa-flyer::before,
+.chiikawa-flyer::after {
+    content: "";
+    position: absolute;
+    top: 35%;
+    right: 75%;
+    width: 65%;
+    height: 45%;
+    border-radius: 50%;
+    background: #fff;
+    filter: blur(15px);
+    opacity: .16;
+    transform: scaleX(1.4);
+    pointer-events: none;
+}
+
+.chiikawa-flyer::after {
+    right: 95%;
+    opacity: .09;
+    filter: blur(22px);
+}
+
+@keyframes chiikawaFlyRestore {
+    0% {
+        left: -180px;
+        top: 22%;
+    }
+    45% {
+        left: 45%;
+        top: 15%;
+    }
+    50% {
+        left: 50%;
+        top: 15%;
+    }
+    95% {
+        left: 110%;
+        top: 28%;
+    }
+    100% {
+        left: 110%;
+        top: 28%;
+    }
+}
+
+@keyframes chiikawaFloatRestore {
+    0%, 100% {
+        margin-top: 0;
+    }
+    50% {
+        margin-top: -22px;
+    }
+}
+
+
+/* ===== RESTORE LARGE CHRISTMAS GIFT ===== */
+
+.gift-area {
+    margin-top: 38px !important;
+    perspective: 1000px;
+}
+
+.gift {
+    position: relative;
+    width: 260px !important;
+    height: 260px !important;
+    flex: 0 0 260px;
+
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    animation: floating 3s ease-in-out infinite;
+}
+
+.gift:not(.opening):hover {
+    filter: drop-shadow(0 0 22px #f5d58b88);
+    transform: translateY(-8px) scale(1.06);
+}
+
+.gift-shadow {
+    position: absolute;
+    bottom: 8px;
+    left: 25px;
+    width: 210px;
+    height: 20px;
+    border-radius: 50%;
+    background: #0008;
+    filter: blur(15px);
+}
+
+.gift-box {
+    position: absolute;
+    left: 30px;
+    bottom: 20px;
+
+    width: 200px;
+    height: 145px;
+
+    border-radius: 5px 5px 12px 12px;
+    background: linear-gradient(
+        110deg,
+        #8f2635,
+        #c84653,
+        #8f2635
+    );
+
+    box-shadow: 0 12px 30px #0005;
+    overflow: hidden;
+}
+
+.gift-box .ribbon {
+    position: absolute;
+    left: 84px;
+    top: 0;
+    width: 32px;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #d6aa59,
+        #fff0bb,
+        #d6aa59
+    );
+}
+
+.gift-lid {
+    position: absolute;
+    z-index: 4;
+
+    left: 17px;
+    bottom: 155px;
+
+    width: 226px;
+    height: 43px;
+
+    border-radius: 7px;
+
+    background: linear-gradient(
+        100deg,
+        #a82d40,
+        #e05b65,
+        #a82d40
+    );
+
+    box-shadow: 0 5px 12px #0004;
+    transform-origin: 15% 90%;
+}
+
+.ribbon-lid {
+    position: absolute;
+    left: 96px;
+    top: 0;
+    width: 32px;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #d6aa59,
+        #fff0bb,
+        #d6aa59
+    );
+}
+
+.bow {
+    position: absolute;
+    top: -38px;
+    left: 85px;
+    width: 55px;
+    height: 40px;
+}
+
+.bow-left,
+.bow-right {
+    position: absolute;
+    width: 30px;
+    height: 27px;
+    border: 9px solid #f5d58b;
+    border-radius: 80% 80% 20% 80%;
+}
+
+.bow-left {
+    left: -5px;
+    transform: rotate(25deg);
+}
+
+.bow-right {
+    right: -5px;
+    transform: scaleX(-1) rotate(25deg);
+}
+
+.bow-center {
+    position: absolute;
+    top: 14px;
+    left: 19px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #ffe7a8;
+    box-shadow: 0 0 12px #f5d58b;
+}
+
+.gift .sparkle {
+    z-index: 5;
+}
+
+/* Giữ hiệu ứng rung và mở nắp */
+.gift.opening {
+    pointer-events: none;
+    animation: giftExcited .6s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #f5d58b);
+}
+
+.gift.opening .gift-lid {
+    animation: lidOpening 1.5s ease-in-out 3s forwards;
+}
+
+.gift.opening .gift-box {
+    animation: boxGlow 2s ease-in-out infinite alternate;
+}
+
+@media (max-width: 600px) {
+    .chiikawa-flyer {
+        width: 95px;
+        height: 95px;
+    }
+
+    .gift {
+        transform: scale(.85);
+        transform-origin: center;
+    }
+}
+
+
+/* ==========================================
+   FULLSCREEN FLAPPY CHIIKAWA
+========================================== */
+
+.flappy-frame:fullscreen {
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-width: none !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+
+    border: 0;
+    border-radius: 0;
+    background: #102e27;
+}
+
+.flappy-frame:fullscreen #flappy-canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Hỗ trợ trình duyệt WebKit */
+.flappy-frame:-webkit-full-screen {
+    width: 100vw !important;
+    height: 100vh !important;
+    border: 0;
+    border-radius: 0;
+}
+
+/* ==========================================
+   HEART HUD
+========================================== */
+
+.heart-hud {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 7px 12px;
+
+    color: #fff;
+    font-size: 17px;
+    letter-spacing: 2px;
+
+    border: 1px solid rgba(245, 213, 139, .35);
+    border-radius: 30px;
+
+    background: rgba(12, 39, 32, .72);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .15);
+
+    white-space: nowrap;
+    animation: heartHudAppear .45s ease both;
+}
+
+@keyframes heartHudAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Nhấn mạnh nút sẵn sàng */
+#flappy-start {
+    position: relative;
+    overflow: hidden;
+    animation: readyPulse 2s ease-in-out infinite;
+}
+
+@keyframes readyPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(245, 213, 139, 0);
+    }
+    50% {
+        box-shadow: 0 0 24px rgba(245, 213, 139, .35);
+    }
+}
+
+/* HUD trên màn hình nhỏ */
+@media (max-width: 600px) {
+    .heart-hud {
+        font-size: 14px;
+        padding: 6px 9px;
+    }
+}
+
+
+/* ==========================================
+   TRUE FULLSCREEN - FLAPPY CHIIKAWA
+========================================== */
+
+#games-area:fullscreen {
+    position: fixed !important;
+    inset: 0 !important;
+
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 16px 24px !important;
+
+    box-sizing: border-box !important;
+
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+    overflow: auto !important;
+
+    background:
+        radial-gradient(ellipse at center, #16483b 0%, #071c17 100%) !important;
+}
+
+/* Tiêu đề trò chơi */
+#games-area:fullscreen .games-heading {
+    margin: 0 !important;
+    flex-shrink: 0;
+}
+
+#games-area:fullscreen .games-heading p {
+    margin: 5px 0;
+}
+
+/* Thanh điểm và trái tim */
+#games-area:fullscreen .flappy-hud {
+    width: min(100%, 960px);
+    margin: 0 !important;
+    flex-shrink: 0;
+    justify-content: center;
+}
+
+/* Khung game chiếm phần diện tích chính */
+#games-area:fullscreen .flappy-frame {
+    width: min(100%, 1400px);
+    max-width: none !important;
+
+    flex: 1 1 auto;
+    min-height: 0;
+
+    height: auto !important;
+    aspect-ratio: auto !important;
+
+    margin: 0 auto !important;
+}
+
+/* Canvas phủ kín khung game */
+#games-area:fullscreen #flappy-canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
+}
+
+/* Giữ các nút điều khiển cần thiết */
+#games-area:fullscreen .flappy-actions {
+    margin: 0 !important;
+    flex-shrink: 0;
+}
+
+/* Ẩn hướng dẫn phụ để dành chỗ cho trò chơi */
+#games-area:fullscreen .flappy-help {
+    display: none !important;
+}
+
+
+
+/* FLAPPY CHIIKAWA - GAME FULLSCREEN */
+
+#games-area:fullscreen {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 12px 20px !important;
+    box-sizing: border-box !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+
+    overflow: hidden !important;
+    background: #09251e !important;
+}
+
+/* Ẩn tiêu đề phụ, chỉ giữ game */
+#games-area:fullscreen .games-heading,
+#games-area:fullscreen .flappy-help {
+    display: none !important;
+}
+
+/* HUD nằm trong sân chơi */
+#games-area:fullscreen .flappy-frame {
+    position: relative !important;
+    width: min(100%, 1500px) !important;
+    height: auto !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+}
+
+/* Điểm và tim ở phía trên bên trong game */
+#games-area:fullscreen .flappy-hud {
+    position: absolute !important;
+    z-index: 30 !important;
+    top: 14px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: max-content !important;
+    max-width: calc(100% - 24px) !important;
+    margin: 0 !important;
+    gap: 8px !important;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Nút điều khiển nằm dưới sân chơi */
+#games-area:fullscreen .flappy-actions {
+    position: relative !important;
+    z-index: 30 !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+}
+
+/* Canvas */
+#games-area:fullscreen #flappy-canvas {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Điện thoại */
+@media (max-width: 700px) {
+    #games-area:fullscreen {
+        padding: 6px !important;
+        gap: 6px !important;
+    }
+
+    #games-area:fullscreen .flappy-hud {
+        top: 6px !important;
+        gap: 4px !important;
+    }
+}
+
+
+/* Thoát fullscreen */
+#games-area:fullscreen {
+    cursor: default;
+}
+
+@media (max-width: 700px) {
+    #games-area:fullscreen {
+        padding: 8px !important;
+        gap: 8px;
+    }
+
+    #games-area:fullscreen .games-heading p {
+        display: none;
+    }
+
+    #games-area:fullscreen .games-heading h2 {
+        font-size: 24px;
+    }
+}
+
+
+/* HUD nằm dưới cùng bên trong khung game */
+#games-area:fullscreen .flappy-frame {
+    position: relative !important;
+}
+
+#games-area:fullscreen .flappy-hud {
+    position: absolute !important;
+    top: auto !important;
+    bottom: 16px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+
+    z-index: 30 !important;
+    width: max-content !important;
+    max-width: calc(100% - 24px) !important;
+
+    display: flex !important;
+    justify-content: center !important;
+    flex-wrap: wrap;
+    gap: 9px !important;
+    margin: 0 !important;
+}
+
+/* Nền HUD có độ trong suốt */
+#games-area:fullscreen .flappy-hud > span {
+    background: rgba(8, 35, 27, .88);
+    border: 1px solid rgba(245, 213, 139, .55);
+    border-radius: 30px;
+    padding: 9px 15px;
+    color: #fff4d4;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, .2);
+    backdrop-filter: blur(8px);
+}
+
+@media (max-width: 600px) {
+    #games-area:fullscreen .flappy-hud {
+        bottom: 8px !important;
+        gap: 5px !important;
+    }
+
+    #games-area:fullscreen .flappy-hud > span {
+        padding: 6px 9px;
+        font-size: 12px;
+    }
+}
+
+/* ===== FIX HẠT PHÉP THUẬT & ANIMATION MỞ QUÀ ===== */
+
+.magic-particle {
+    position: fixed;
+    z-index: 250;
+    pointer-events: none;
+    color: #f5d58b;
+    font-size: 18px;
+    text-shadow: 0 0 12px rgba(245, 213, 139, 0.85);
+    animation: magicBurst var(--dur, 1.8s) cubic-bezier(0.16, 0.85, 0.3, 1) forwards;
+}
+
+@keyframes magicBurst {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+    }
+    20% {
+        opacity: 1;
+        transform: translate3d(calc(var(--move-x, 0px) * 0.25), -28px, 0) scale(1.2) rotate(45deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--move-x, 0px), -140px, 0) scale(0.5) rotate(220deg);
+    }
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes giftExcited {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+    20% {
+        transform: translate3d(-5px, -3px, 0) rotate(-3deg) scale(1.03);
+    }
+    40% {
+        transform: translate3d(5px, -5px, 0) rotate(3deg) scale(1.05);
+    }
+    60% {
+        transform: translate3d(-4px, -2px, 0) rotate(-2deg) scale(1.03);
+    }
+    80% {
+        transform: translate3d(4px, -4px, 0) rotate(2deg) scale(1.04);
+    }
+}
+
+@keyframes lidOpening {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 1;
+    }
+    45% {
+        transform: translate3d(-24px, -58px, 0) rotate(-24deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate3d(-68px, -145px, 0) rotate(-46deg);
+        opacity: 0;
+    }
+}
+
+@keyframes boxGlow {
+    0% {
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), 0 0 12px rgba(245, 213, 139, 0.25);
+    }
+    100% {
+        box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45), 0 0 36px rgba(245, 213, 139, 0.75);
+    }
+}
+
+.gift.gift-complete {
+    opacity: 0.35;
+    filter: saturate(0.7);
+    transition: opacity 0.6s ease, filter 0.6s ease;
+}
+
+.opening-message {
+    margin-top: 8px;
+    color: #f5d58b;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 14px rgba(245, 213, 139, 0.45);
+    animation: hintPulse 1.4s ease-in-out infinite;
+}
+
+/* ===== HIỆU ỨNG BÓNG BẨY CHO HỘP QUÀ KHI CHƯA MỞ ===== */
+
+.gift-box {
+    box-shadow:
+        inset 0 -10px 18px rgba(0, 0, 0, 0.22),
+        inset 0 2px 6px rgba(255, 255, 255, 0.28),
+        0 14px 32px rgba(0, 0, 0, 0.45),
+        0 0 26px rgba(245, 213, 139, 0.22);
+}
+
+/* Lớp bóng sáng phía trên thân hộp */
+.gift-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.32) 0%,
+        rgba(255, 255, 255, 0.08) 28%,
+        transparent 52%,
+        rgba(0, 0, 0, 0.12) 100%
+    );
+    pointer-events: none;
+}
+
+/* Vệt ánh sáng bóng lướt ngang qua hộp quà */
+.gift-box::after {
+    content: "";
+    position: absolute;
+    top: -10%;
+    left: -75%;
+    width: 48%;
+    height: 120%;
+    background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.05) 25%,
+        rgba(255, 250, 230, 0.42) 50%,
+        rgba(255, 255, 255, 0.05) 75%,
+        transparent 100%
+    );
+    transform: skewX(-18deg);
+    animation: giftShimmer 3.6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Ánh bóng trên nắp hộp quà */
+.gift-lid {
+    overflow: visible;
+    box-shadow:
+        inset 0 2px 5px rgba(255, 255, 255, 0.38),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.18),
+        0 7px 16px rgba(0, 0, 0, 0.35);
+}
+
+.gift-lid::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 6%;
+    right: 6%;
+    height: 18px;
+    border-radius: 999px;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.38),
+        rgba(255, 255, 255, 0)
+    );
+    pointer-events: none;
+}
+
+/* Nơ vàng bóng nhẹ hơn */
+.bow-left,
+.bow-right {
+    box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.5),
+        0 3px 10px rgba(245, 213, 139, 0.35);
+}
+
+/* Hào quang ấm phía sau hộp quà */
+.gift::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    width: 240px;
+    height: 210px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(245, 213, 139, 0.28) 0%,
+        rgba(245, 213, 139, 0.08) 45%,
+        transparent 72%
+    );
+    z-index: -1;
+    pointer-events: none;
+    animation: giftAuraPulse 3s ease-in-out infinite;
+}
+
+@keyframes giftShimmer {
+    0%, 15% { left: -75%; }
+    55%, 100% { left: 135%; }
+}
+
+@keyframes giftAuraPulse {
+    0%, 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.95); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+/* ===== TRANG TRÍ 2 THANH XANH HAI BÊN KHI FULLSCREEN ===== */
+
+#games-area:fullscreen .flappy-frame {
+    position: relative !important;
+    overflow: hidden !important;
+    border-radius: 18px !important;
+    border: 2px solid rgba(245, 213, 139, 0.55) !important;
+    background:
+        /* Họa tiết sọc chéo Noel rất mờ hai bên */
+        repeating-linear-gradient(
+            -45deg,
+            rgba(245, 213, 139, 0.05) 0px,
+            rgba(245, 213, 139, 0.05) 14px,
+            transparent 14px,
+            transparent 32px
+        ),
+        /* Hào quang ấm hai bên */
+        radial-gradient(circle at 8% 50%, rgba(184, 50, 66, 0.28), transparent 28%),
+        radial-gradient(circle at 92% 50%, rgba(184, 50, 66, 0.28), transparent 28%),
+        radial-gradient(circle at 12% 20%, rgba(245, 213, 139, 0.16), transparent 22%),
+        radial-gradient(circle at 88% 80%, rgba(245, 213, 139, 0.16), transparent 22%),
+        linear-gradient(135deg, #0b2d24 0%, #143f34 50%, #09251e 100%) !important;
+    box-shadow:
+        inset 0 0 60px rgba(0, 0, 0, 0.45),
+        0 0 30px rgba(245, 213, 139, 0.18) !important;
+}
+
+/* Hạt lấp lánh trang trí sát hai viền trái - phải */
+#games-area:fullscreen .flappy-frame::before,
+#games-area:fullscreen .flappy-frame::after {
+    content: "❄\A✦\A🎄\A✧\A❄\A🎁\A✦\A❄";
+    white-space: pre;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    pointer-events: none;
+    color: rgba(245, 213, 139, 0.55);
+    font-size: clamp(16px, 2vw, 24px);
+    line-height: 2.3;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(245, 213, 139, 0.45);
+    animation: sideDecorTwinkle 3.2s ease-in-out infinite alternate;
+}
+
+#games-area:fullscreen .flappy-frame::before {
+    left: clamp(8px, 1.8vw, 26px);
+}
+
+#games-area:fullscreen .flappy-frame::after {
+    right: clamp(8px, 1.8vw, 26px);
+    animation-delay: 1.2s;
+}
+
+@keyframes sideDecorTwinkle {
+    from { opacity: 0.45; transform: translateY(-50%) scale(0.96); }
+    to { opacity: 0.9; transform: translateY(-50%) scale(1.04); }
+}
+
+/* Đảm bảo canvas nổi lên giữa, không che mất phần trang trí hai bên */
+#games-area:fullscreen #flappy-canvas {
+    position: relative;
+    z-index: 3;
+}
+
+.flappy-frame .event-layer {
+    background: rgba(6, 23, 19, 0.32) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+}
+
+.event-layer .milestone-backdrop {
+    background: transparent !important;
+}
+
+.reward-countdown-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(6, 23, 19, 0.25);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    pointer-events: none;
+}
+
+.reward-countdown-number {
+    color: #f5d58b;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(88px, 16vw, 148px);
+    line-height: 1;
+    text-shadow: 0 0 28px rgba(245, 213, 139, 0.8), 0 8px 24px rgba(0, 0, 0, 0.45);
+    animation: countdownPop 0.7s ease-out both;
+}
+
+.reward-countdown-label {
+    color: #fff8e9;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+@keyframes countdownPop {
+    0% { opacity: 0; transform: scale(0.55); }
+    45% { opacity: 1; transform: scale(1.12); }
+    100% { opacity: 0.92; transform: scale(1); }
+}

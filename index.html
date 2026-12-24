@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#143c34">
+  <title>Christmas Surprise 🎄</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="music-toggle" class="music-button" type="button" aria-label="Bật hoặc tắt nhạc">🎵</button>
+
+  <div class="background-glow"></div>
+  <div id="snow-container"></div>
+  <div id="stars-container"></div>
+
+  <div class="chiikawa-flyer" aria-hidden="true">
+    <img src="assets/chiikawa.png" alt="">
+  </div>
+
+  <div class="lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <main class="main-container">
+    <div class="subtitle">✦ A LITTLE CHRISTMAS SURPRISE ✦</div>
+
+    <h1>Merry Christmas</h1>
+
+    <p class="description">
+      Có một món quà nhỏ dành riêng cho bạn...
+    </p>
+
+    <div class="gift-area">
+      <button class="gift" id="gift" type="button" aria-label="Mở hộp quà">
+        <div class="gift-shadow"></div>
+
+        <div class="gift-lid" id="gift-lid">
+          <div class="ribbon-lid"></div>
+          <div class="bow">
+            <span class="bow-left"></span>
+            <span class="bow-right"></span>
+            <span class="bow-center"></span>
+          </div>
+        </div>
+
+        <div class="gift-box">
+          <div class="ribbon"></div>
+        </div>
+
+        <div class="sparkle sparkle-1">✦</div>
+        <div class="sparkle sparkle-2">✧</div>
+        <div class="sparkle sparkle-3">✦</div>
+        <div class="sparkle sparkle-4">✧</div>
+      </button>
+    </div>
+
+    <p class="click-hint" id="click-hint">
+      ✨ NHẤN VÀO HỘP QUÀ ĐỂ KHÁM PHÁ ✨
+    </p>
+
+    <section class="letter" id="letter">
+      <div class="letter-icon">🎄</div>
+      <h2>Merry Christmas!</h2>
+
+      <p>
+        Chúc cậu có một mùa Giáng Sinh thật vui vẻ, ấm áp
+        và ngập tràn những điều tốt đẹp.
+      </p>
+
+      <p>
+        Mong rằng những ngày cuối năm của bạn sẽ luôn có thật nhiều
+        niềm vui và những khoảnh khắc đáng nhớ.
+      </p>
+
+      <p class="surprise-text">
+        Nhưng khoan đã... món quà vẫn chưa kết thúc đâu! 🎁
+      </p>
+
+      <button type="button" id="start-games" class="next-button">
+        BẮT ĐẦU HÀNH TRÌNH NOEL 🎄
+      </button>
+    </section>
+
+    <section id="games-area" class="games-area flappy-arcade">
+      <div class="games-heading">
+        <span>✦ CHRISTMAS ENDLESS ADVENTURE ✦</span>
+        <h2>Flappy Chiikawa</h2>
+        <p>
+          Một chuyến phiêu lưu mùa đông. Bay thật xa để khám phá
+          những món quà bí mật nhé!
+        </p>
+      </div>
+
+      <div class="flappy-hud">
+        <span>⭐ Điểm <b id="fc-score">0</b></span>
+        <span>🏆 Kỷ lục <b id="fc-best">0</b></span>
+        <span>🎁 Quà <b id="fc-gifts">0</b></span>
+      </div>
+
+      <div class="flappy-frame">
+        <canvas
+          id="flappy-canvas"
+          width="960"
+          height="540"
+          aria-label="Trò chơi Flappy Chiikawa"
+        ></canvas>
+
+        <div class="flappy-overlay" id="flappy-overlay">
+          <div class="overlay-card">
+            <img src="assets/chiikawa.png" alt="Chiikawa">
+            <p class="overlay-kicker">A LITTLE WINTER ADVENTURE</p>
+            <h3>Sẵn sàng cất cánh?</h3>
+            <p>Chạm màn hình hoặc nhấn Space để bay.</p>
+            <button id="flappy-start" class="game-action" type="button">
+              SẴN SÀNG ✨
+            </button>
+          </div>
+        </div>
+
+        <div id="event-layer" class="event-layer" aria-live="polite"></div>
+      </div>
+
+      <div class="flappy-help">
+        <span>⌨️ Space ↑</span>
+        <span>🎀 Né kẹo gậy &amp; cổng tuyết</span>
+      </div>
+
+      <div class="flappy-actions">
+        <button id="flappy-pause" class="soft-button" type="button">
+          Ⅱ Tạm dừng
+        </button>
+
+        <button id="flappy-sound" class="soft-button" type="button">
+          ♫ Âm thanh: bật
+        </button>
+      </div>
+
+      <p id="flappy-message" class="game-feedback">
+        Mỗi cột mốc sẽ mở ra một điều bất ngờ.
+      </p>
+    </section>
+
+    <div class="footer">Made with Christmas magic ♡</div>
+  </main>
+
+  <div class="modal" id="usagi-modal">
+    <div class="modal-content">
+      <div class="usagi">
+        <img src="assets/usagi.png" alt="Usagi">
+      </div>
+      <h2>NO NO NO!!!</h2>
+      <p>Khoan đã nào!<br>Chưa đến Giáng Sinh mà bạn!</p>
+      <div class="usagi-small">🎅 🎁 ❄️</div>
+      <button id="close-modal" type="button">Okii, mình đợi!</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
